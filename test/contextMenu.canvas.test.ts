@@ -383,6 +383,19 @@ describe('context menu in the canvas', () => {
       expect(menu()).toBeNull();
     });
 
+    it("an item's tooltip is the title of its row, also when disabled", async () => {
+      await setup({
+        extendMenu: (items) => [
+          ...items,
+          { id: 'why', label: 'Not now', disabled: true, tooltip: 'Needs a selection' },
+          { id: 'plain', label: 'Plain', run: () => {} },
+        ],
+      });
+      rightClick(canvasEl('p1'));
+      expect(menuItem('why').title).toBe('Needs a selection');
+      expect(menuItem('plain').hasAttribute('title')).toBe(false);
+    });
+
     it('emits open / action / close events', async () => {
       await setup();
       const events: string[] = [];

@@ -64,6 +64,8 @@ export interface MenuItem {
   danger?: boolean;
   /** Draws a separator line ABOVE this item. */
   separator?: boolean;
+  /** Tooltip of the item, e.g. why it is disabled (the row's `title`). */
+  tooltip?: string;
   /** Called on click. Built-in items already have their own handler. */
   run?: (ctx: MenuContext) => void;
 }

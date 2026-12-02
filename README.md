@@ -104,6 +104,7 @@ contextMenu(editor, {
       label: 'Log to console',
       separator: true, // line above the item
       disabled: !component.getId(),
+      tooltip: component.getId() ? undefined : 'The component has no id',
       run: ({ component, editor, source }) => console.log(source, component.toHTML()),
     },
   ],
