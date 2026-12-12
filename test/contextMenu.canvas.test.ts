@@ -393,7 +393,23 @@ describe('context menu in the canvas', () => {
       });
       rightClick(canvasEl('p1'));
       expect(menuItem('why').title).toBe('Needs a selection');
+      expect(menuItem('why').getAttribute('aria-description')).toBe('Needs a selection');
       expect(menuItem('plain').hasAttribute('title')).toBe(false);
+      expect(menuItem('plain').hasAttribute('aria-description')).toBe(false);
+    });
+
+    it('a tooltip is plain text, never parsed as HTML', async () => {
+      const raw = '"><img src=x onerror="window.__cmPwned=true"> <b>x</b> & "y"';
+      await setup({
+        extendMenu: (items) => [...items, { id: 'raw', label: 'Raw', tooltip: raw, run: () => {} }],
+      });
+      rightClick(canvasEl('p1'));
+      const row = menuItem('raw');
+      expect(row.getAttribute('title')).toBe(raw);
+      expect(row.getAttribute('aria-description')).toBe(raw);
+      expect(row.querySelector('img, b')).toBeNull();
+      expect(document.querySelector('.gjs-cm-menu img')).toBeNull();
+      expect((window as unknown as { __cmPwned?: boolean }).__cmPwned).toBeUndefined();
     });
 
     it('emits open / action / close events', async () => {

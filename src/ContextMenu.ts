@@ -153,7 +153,14 @@ export class ContextMenu {
     }
     el.setAttribute('role', 'menuitem');
     el.setAttribute('data-action', item.id);
-    if (item.tooltip) el.title = item.tooltip;
+    if (item.tooltip) {
+      // Set as a DOM property/attribute, never as markup: the browser keeps
+      // it as plain text, so no escaping (escaping would double-encode `&`).
+      el.title = item.tooltip;
+      // `title` only shows on mouse hover; this also reaches keyboard and
+      // screen-reader users.
+      el.setAttribute('aria-description', item.tooltip);
+    }
     el.tabIndex = -1;
 
     const main = document.createElement('span');

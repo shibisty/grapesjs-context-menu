@@ -103,8 +103,8 @@ contextMenu(editor, {
       icon: '★',
       label: 'Log to console',
       separator: true, // line above the item
-      disabled: !component.getId(),
-      tooltip: component.getId() ? undefined : 'The component has no id',
+      disabled: !component.parent(),
+      tooltip: component.parent() ? undefined : 'Not available for the page body', // plain text, shown on hover
       run: ({ component, editor, source }) => console.log(source, component.toHTML()),
     },
   ],
