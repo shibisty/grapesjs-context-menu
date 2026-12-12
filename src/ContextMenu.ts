@@ -153,6 +153,7 @@ export class ContextMenu {
     }
     el.setAttribute('role', 'menuitem');
     el.setAttribute('data-action', item.id);
+    if (item.tooltip) el.title = item.tooltip;
     el.tabIndex = -1;
 
     const main = document.createElement('span');
